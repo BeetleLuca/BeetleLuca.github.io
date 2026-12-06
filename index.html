@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeetleLuca · 个人主页 — HRM 开源知识整理者 &amp; 数字工具探索者</title>
+  <meta name="description" content="BeetleLuca 个人网站：人力资源管理（HRM）实训资料库作者，热衷结构化开源沉淀，探索 AI Agent、Python 与桌面创意工具。">
+  <meta property="og:title" content="BeetleLuca · Moonlight Atelier">
+  <meta property="og:description" content="把专业知识整理成开源坐标，用好奇心收藏有趣的数字工具。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beetleluca.github.io">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search).get("theme");
+      var t = (q === "light" || q === "dark") ? q : null;
+      if (!t) { try { var s = localStorage.getItem("beetleluca-theme"); if (s === "light" || s === "dark") t = s; } catch(e){} }
+      if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="moonlight-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="BeetleLuca 首页">
+        <img class="brand-mark" src="./favicon.svg" alt="BeetleLuca Emblem">
+        <span>BeetleLuca</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#about">关于我</a>
+        <a href="#hrm">HRM 实训库</a>
+        <a href="#projects">仓库与收藏</a>
+        <a href="#journey">探索轨迹</a>
+        <a href="#connect">联系我</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅主题">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="hide-xs" id="themeLabel">浅色模式</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/BeetleLuca" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span class="hide-xs">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="bento-card hero-card">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>BEETLELUCA · SINCE 2020 · OPEN KNOWLEDGE &amp; TOOLS</span>
+        </div>
+
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <img class="avatar-img" src="./assets/avatar.jpg" alt="BeetleLuca 头像" width="112" height="112">
+          <svg class="avatar-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4z"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-name">BeetleLuca</h1>
+        <p class="hero-tagline">把专业知识整理成开源坐标，用好奇心收藏有趣的数字工具。</p>
+        <p class="hero-sub">人力资源管理（HRM）专业本科生 · 开源资料库作者 · AI Agent 与桌面创意工具探索者</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hrm">
+            <span>探索 HRM 实训资料库</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/BeetleLuca?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span>GitHub 全部仓库</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="btn btn-email" type="button" data-copy-email="beetleluca@foxmail.com">
+            <span>beetleluca@foxmail.com</span>
+            <span aria-hidden="true">⧉</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Metric Strip -->
+      <div class="metrics-grid">
+        <div class="bento-card metric-card">
+          <div class="metric-num">120+</div>
+          <div class="metric-label">实训报告与课件</div>
+          <div class="metric-desc">HRM Practical Training Hub</div>
+        </div>
+        <div class="bento-card metric-card">
+          <div class="metric-num">6</div>
+          <div class="metric-label">HR 核心模块闭环</div>
+          <div class="metric-desc">规划 · 分析 · 测评 · 招聘 · 培训 · 绩效</div>
+        </div>
+        <div class="bento-card metric-card">
+          <div class="metric-num">15</div>
+          <div class="metric-label">公开仓库与收藏</div>
+          <div class="metric-desc">原创资料库 + 开源工具生态</div>
+        </div>
+        <div class="bento-card metric-card">
+          <div class="metric-num">2020</div>
+          <div class="metric-label">GitHub 探索起点</div>
+          <div class="metric-desc">持续整理、学习与开源分享</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: About & Domain Skills -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>ABOUT ME</div>
+          <h2 class="section-title">关于我与能力版图</h2>
+        </div>
+        <p class="section-sub">以人力资源管理为专业主轴，以开源与数字工具拓展视野</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="bento-card about-main">
+          <div>
+            <h3>你好，我是 BeetleLuca</h3>
+            <p>
+              本科就读于<strong>人力资源管理（HRM）</strong>专业，习惯用工程化的条理梳理专业课程实训、企业沙盘模型与方法论文档，将原本零散的课堂与竞赛经验沉淀为目录清晰、开箱即用的开源知识库。
+            </p>
+            <p>
+              课余时间长期活跃在 GitHub，从高中时期的 <strong>Python</strong> 编程课实例出发，一直保持对 <strong>AI Agent / LLM 工作流</strong>、macOS 桌面创意软件、ACG 直播工具链及各类效率小工具的热忱。
+            </p>
+          </div>
+          <div class="chip-row">
+            <span class="tag-chip teal">人力资源管理 · HRM</span>
+            <span class="tag-chip rose">开源知识整理</span>
+            <span class="tag-chip gold">AI &amp; 创意工具控</span>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="bento-card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <rect x="4" y="4" width="16" height="4" rx="1.5"/>
+                  <rect x="4" y="10.5" width="16" height="4" rx="1.5"/>
+                  <rect x="4" y="17" width="10" height="4" rx="1.5"/>
+                </svg>
+              </div>
+              <span class="pillar-idx">01</span>
+            </div>
+            <h4>结构化沉淀</h4>
+            <p>把复杂的课程实训、评分复盘与决策模型梳理成体系化目录，让知识真正可查阅、可复用。</p>
+          </div>
+
+          <div class="bento-card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon rose">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8"/>
+                  <polygon points="12,7 14.5,12 12,17 9.5,12" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <span class="pillar-idx">02</span>
+            </div>
+            <h4>跨界工具控</h4>
+            <p>从 Python 入门脚本到 AI 工作流、桌面互动与直播弹幕工具，始终对实用与好玩保持好奇。</p>
+          </div>
+
+          <div class="bento-card pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon gold">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="6" cy="12" r="2.5"/>
+                  <circle cx="18" cy="6" r="2.5"/>
+                  <circle cx="18" cy="18" r="2.5"/>
+                  <line x1="8.3" y1="10.8" x2="15.7" y2="7.2"/>
+                  <line x1="8.3" y1="13.2" x2="15.7" y2="16.8"/>
+                </svg>
+              </div>
+              <span class="pillar-idx">03</span>
+            </div>
+            <h4>开放与共享</h4>
+            <p>把亲手整理的高分实验范例与避坑笔记公开留档，希望每一份分享都能帮同路人少走弯路。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Skill Matrix -->
+      <div class="bento-card skills-card">
+        <div>
+          <div class="skill-group-title">
+            <span class="dot teal"></span>
+            <span>专业能力矩阵</span>
+            <span class="mono-sub">· HRM Core Competency</span>
+          </div>
+          <div class="chip-row">
+            <span class="tag-chip">人力资源规划</span>
+            <span class="tag-chip">工作分析 · CIT / PAQ</span>
+            <span class="tag-chip">胜任力建模</span>
+            <span class="tag-chip">人员素质测评</span>
+            <span class="tag-chip">评价中心 · LGD / BEI</span>
+            <span class="tag-chip">绩效管理 · KPI / OKR</span>
+            <span class="tag-chip">踏瑞沙盘 · Excel 建模</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-group-title">
+            <span class="dot rose"></span>
+            <span>技术栈与探索雷达</span>
+            <span class="mono-sub">· Tech &amp; Curiosity</span>
+          </div>
+          <div class="chip-row">
+            <span class="tag-chip">Python</span>
+            <span class="tag-chip">HTML / CSS</span>
+            <span class="tag-chip">Markdown 文档工程</span>
+            <span class="tag-chip">AI Agent &amp; LLM 工作流</span>
+            <span class="tag-chip">开源知识库建设</span>
+            <span class="tag-chip">macOS 桌面创意工具</span>
+            <span class="tag-chip">ACG / 直播生态工具链</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Flagship HRM Explorer -->
+    <section class="section" id="hrm">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>FLAGSHIP REPOSITORY</div>
+          <h2 class="section-title">旗舰开源 · HRM 实训资料库交互导览</h2>
+        </div>
+        <p class="section-sub">点击下方模块标签或右侧六维雷达顶点，直接查看各模块核心资料并跳转对应目录</p>
+      </div>
+
+      <div class="bento-card hrm-shell">
+        <div class="hrm-top">
+          <div>
+            <div class="hrm-badges">
+              <span class="tag-chip teal">原创代表作</span>
+              <span class="tag-chip">CC BY-NC-SA 4.0</span>
+              <span class="tag-chip gold">Topway 踏瑞教学体系</span>
+            </div>
+            <h3 class="hrm-title">HRM-PracticalTrainingHub</h3>
+            <p class="hrm-cn">人力资源管理专业实训资料库 · 120+ 份报告、课件与竞赛测算模板</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/BeetleLuca/HRM-PracticalTrainingHub" target="_blank" rel="noopener noreferrer">
+            <span>前往 GitHub 仓库</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="hrm-body">
+          <!-- Left: Interactive Tabs + Dynamic Module Panel -->
+          <div>
+            <div class="hrm-tabs" id="hrmTabs" role="tablist" aria-label="HR 六大实训模块"></div>
+            <div class="hrm-detail" id="hrmDetail" role="tabpanel"></div>
+          </div>
+
+          <!-- Right: Synchronized Interactive SVG 6-Module Radar -->
+          <div class="radar-panel">
+            <div class="radar-bar">
+              <span>HR SIX-MODULE RADAR</span>
+              <div class="traffic-dots" aria-hidden="true">
+                <span style="background:var(--rose)"></span>
+                <span style="background:var(--gold)"></span>
+                <span style="background:var(--teal)"></span>
+              </div>
+            </div>
+
+            <svg class="radar-svg" id="hrmRadar" viewBox="0 0 420 340" role="img" aria-label="HR 六大核心模块交互式能力雷达图"></svg>
+
+            <div class="radar-caption">CLICK ANY NODE · 联动查看对应模块目录与案例</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Filterable Repositories & Curated Radar -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>REPOSITORIES &amp; CURATED RADAR</div>
+          <h2 class="section-title">作品与开源收藏</h2>
+        </div>
+
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="仓库分类筛选">
+          <button class="filter-btn active" type="button" data-filter="all">全部 (9)</button>
+          <button class="filter-btn" type="button" data-filter="original">原创项目</button>
+          <button class="filter-btn" type="button" data-filter="desktop">桌面与效率</button>
+          <button class="filter-btn" type="button" data-filter="acg">ACG 与直播</button>
+          <button class="filter-btn" type="button" data-filter="game">游戏工具</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- 1. HRM-PracticalTrainingHub -->
+        <article class="bento-card project-card" data-category="original">
+          <div>
+            <div class="project-top">
+              <span class="project-kind original">ORIGINAL</span>
+              <span class="project-lang">HTML · Docs · XLSX</span>
+            </div>
+            <h3>HRM-PracticalTrainingHub</h3>
+            <p>本科人力资源管理专业全套实训资料库，覆盖六大核心模块、评价中心五大甄选技术、12 套量表样板与 5 期沙盘测算表。</p>
+          </div>
+          <div class="project-foot">
+            <span>2026.12 · 120+ 份资料</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/HRM-PracticalTrainingHub" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 2. Python-class-code -->
+        <article class="bento-card project-card" data-category="original">
+          <div>
+            <div class="project-top">
+              <span class="project-kind original">ORIGINAL</span>
+              <span class="project-lang">Python</span>
+            </div>
+            <h3>Python-class-code</h3>
+            <p>高中 Python 编程课实例演示与 15 套原题及参考答案，记录最初接触编程逻辑的起点。</p>
+            <div class="mini-code">
+              <span class="kw">def</span> <span class="fn">origin</span>(): <span class="kw">return</span> <span class="str">"求素数 · 心率 · 15套题库"</span>
+            </div>
+          </div>
+          <div class="project-foot">
+            <span>2022.08 · 编程启蒙</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/Python-class-code" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 3. SnowTale -->
+        <article class="bento-card project-card" data-category="desktop">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">Swift · macOS</span>
+            </div>
+            <h3>SnowTale</h3>
+            <p>免费开源的 macOS 桌面冬日飘雪与圣诞互动桌宠，支持窗口物理积雪、滚雪球、堆雪人与 Dock 贴合交互。</p>
+          </div>
+          <div class="project-foot">
+            <span>桌面美学 · 趣味交互</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/SnowTale" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 4. blivechat -->
+        <article class="bento-card project-card" data-category="acg">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">JavaScript</span>
+            </div>
+            <h3>blivechat</h3>
+            <p>面向 OBS 推流的仿 YouTube 风格 B 站直播实时评论栏，支持自定义样式与高可读性弹幕展示。</p>
+          </div>
+          <div class="project-foot">
+            <span>B站直播 · OBS 插件</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/blivechat" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 5. DDBOT -->
+        <article class="bento-card project-card" data-category="acg">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">Go</span>
+            </div>
+            <h3>DDBOT</h3>
+            <p>基于 MiraiGO 的多平台动态与开播推送框架，内置支持 B 站、斗鱼、YouTube、虎牙、微博等订阅源。</p>
+          </div>
+          <div class="project-foot">
+            <span>动态推送 · 自动化机器人</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/DDBOT" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 6. vdb -->
+        <article class="bento-card project-card" data-category="acg">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">JavaScript</span>
+            </div>
+            <h3>vdb &amp; DD@Tools</h3>
+            <p>虚拟主播资料库（Vtuber Database）及 DD@Electron / DD@Browser 相关生态收藏。</p>
+          </div>
+          <div class="project-foot">
+            <span>ACG · Vtuber 生态</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/vdb" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 7. wechatVideoDownload -->
+        <article class="bento-card project-card" data-category="desktop">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">Media Utility</span>
+            </div>
+            <h3>wechatVideoDownload</h3>
+            <p>微信视频号本地下载与归档实用工具，支持视频、直播回放与直播流提取。</p>
+          </div>
+          <div class="project-foot">
+            <span>音视频归档 · 效率工具</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/wechatVideoDownload" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 8. ChineseNBTExplorer -->
+        <article class="bento-card project-card" data-category="game">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">C#</span>
+            </div>
+            <h3>ChineseNBTExplorer</h3>
+            <p>中文版 Minecraft NBT 数据结构编辑器，便于查看与调试游戏存档及实体数据。</p>
+          </div>
+          <div class="project-foot">
+            <span>Minecraft · 存档工具</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/ChineseNBTExplorer" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+
+        <!-- 9. CatServer -->
+        <article class="bento-card project-card" data-category="game">
+          <div>
+            <div class="project-top">
+              <span class="project-kind curated">CURATED FORK</span>
+              <span class="project-lang">Minecraft Server</span>
+            </div>
+            <h3>CatServer</h3>
+            <p>Minecraft 高兼容性 Forge + Bukkit/Spigot 混合服务端开源项目收藏，以及早期游戏性能优化脚本。</p>
+          </div>
+          <div class="project-foot">
+            <span>Minecraft · 服务端生态</span>
+            <a class="project-link" href="https://github.com/BeetleLuca/CatServer" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Journey Timeline -->
+    <section class="section" id="journey">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>TIMELINE</div>
+          <h2 class="section-title">开源与探索轨迹</h2>
+        </div>
+        <p class="section-sub">从 2020 年第一次接触 GitHub，到持续沉淀自己的专业与工具坐标系</p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="bento-card timeline-card">
+          <span class="timeline-year">2020</span>
+          <h4>初识 GitHub</h4>
+          <p>注册账号，尝试搭建第一个 GitHub Pages 仓库，并收藏实用游戏优化脚本。</p>
+        </div>
+        <div class="bento-card timeline-card">
+          <span class="timeline-year">2022</span>
+          <h4>编程启蒙与工具生态</h4>
+          <p>公开整理高中 Python 课程代码与 15 套题库，同时深入探索 B 站直播、机器人与 Minecraft 开源项目。</p>
+        </div>
+        <div class="bento-card timeline-card">
+          <span class="timeline-year">2024 – 2026</span>
+          <h4>HRM 专业沉淀 × AI 探索</h4>
+          <p>在本科人力资源管理实训与沙盘竞赛中系统积累实战案例，并开始关注 AI Agent、桌面互动与个人工作流工具。</p>
+        </div>
+        <div class="bento-card timeline-card">
+          <span class="timeline-year">2026.12</span>
+          <h4>开源发布与主页上线</h4>
+          <p>系统整理发布 120+ 份资料的 HRM 实训资料库，并构建个人 GitHub 主页与独立站点。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Connect & Closing -->
+    <section class="section" id="connect">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>CONNECT</div>
+          <h2 class="section-title">找到我 / 保持联系</h2>
+        </div>
+        <p class="section-sub">欢迎交流 HRM 学习资料、学科竞赛经验、AI 工具与有趣的项目</p>
+      </div>
+
+      <div class="social-grid">
+        <!-- Email -->
+        <div class="bento-card social-card">
+          <a class="social-left" href="mailto:beetleluca@foxmail.com">
+            <div class="social-icon email">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="M4 7l8 6 8-6"/>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <h3>Email · 联系邮箱</h3>
+              <p>beetleluca@foxmail.com</p>
+            </div>
+          </a>
+          <div class="social-right">
+            <button class="mini-copy-btn" type="button" data-copy-email="beetleluca@foxmail.com">复制</button>
+            <a class="arrow-circle" href="mailto:beetleluca@foxmail.com" aria-label="发送邮件">↗</a>
+          </div>
+        </div>
+
+        <!-- Bilibili -->
+        <a class="bento-card social-card" href="https://bili2233.cn/NR2biTp" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <div class="social-icon bili">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4l3 3M16 4l-3 3"/>
+                <rect x="3" y="7" width="18" height="13" rx="3.5"/>
+                <line x1="8.5" y1="12" x2="8.5" y2="15"/>
+                <line x1="15.5" y1="12" x2="15.5" y2="15"/>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <h3>Bilibili · 哔哩哔哩</h3>
+              <p>bili2233.cn/NR2biTp</p>
+            </div>
+          </div>
+          <div class="social-right">
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- Xiaohongshu -->
+        <a class="bento-card social-card" href="https://xhslink.cn/o/7u3o1V1xnO0" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <div class="social-icon xhs">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="5" y="3.5" width="14" height="17" rx="3"/>
+                <line x1="8.5" y1="9" x2="15.5" y2="9"/>
+                <line x1="8.5" y1="13" x2="13.5" y2="13"/>
+                <circle cx="15" cy="16.5" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <h3>小红书 · RedNote</h3>
+              <p>xhslink.cn/o/7u3o1V1xnO0</p>
+            </div>
+          </div>
+          <div class="social-right">
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- Douyin -->
+        <a class="bento-card social-card" href="https://v.douyin.com/b8yFny2Y94k/" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <div class="social-icon douyin">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(-0.8,-0.6)" stroke="var(--dy-c)">
+                  <path d="M13 4v11a3.6 3.6 0 1 1-2.8-3.5"/>
+                  <path d="M13 4c1 2.7 3 4.3 5.5 4.7"/>
+                </g>
+                <g transform="translate(0.8,0.6)" stroke="var(--dy-r)">
+                  <path d="M13 4v11a3.6 3.6 0 1 1-2.8-3.5"/>
+                  <path d="M13 4c1 2.7 3 4.3 5.5 4.7"/>
+                </g>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <h3>抖音 · Douyin</h3>
+              <p>v.douyin.com/b8yFny2Y94k/</p>
+            </div>
+          </div>
+          <div class="social-right">
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Poetic Closing Card -->
+      <div class="bento-card closing-card">
+        <div class="closing-ornament" aria-hidden="true">✦</div>
+        <p class="closing-quote">于繁杂中建秩序，在好奇里见世界。</p>
+        <p class="closing-en">Order out of complexity. Curiosity in every tool.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 BeetleLuca · Built with pure HTML/CSS/JS · Hosted on GitHub Pages</span>
+    <div class="footer-links">
+      <a href="https://github.com/BeetleLuca" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/BeetleLuca/HRM-PracticalTrainingHub" target="_blank" rel="noopener noreferrer">HRM 资料库</a>
+      <a href="mailto:beetleluca@foxmail.com">Email</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
